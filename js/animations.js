@@ -110,16 +110,28 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       // Services cards
-      gsap.utils.toArray('.animation-card').forEach(block => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: block,
-            start: 'top 90%',
-            toggleActions: 'play none none reverse',
-          },
-        });
-
-        tl.to(block, { duration: 0.5, autoAlpha: 1, y: 0 });
+      gsap.set('.animation-card', { opacity: 0, y: 50 });
+      ScrollTrigger.batch('.animation-card', {
+        start: 'top 90%',
+        markers: true,
+        onEnter: cards => {
+          gsap.to(cards, {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'power4.out',
+            overwrite: true,
+          });
+        },
+        onLeaveBack: cards => {
+          gsap.to(cards, {
+            opacity: 0,
+            y: 50,
+            duration: 0.5,
+            overwrite: true,
+          });
+        },
       });
 
       // About
