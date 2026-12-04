@@ -1164,8 +1164,6 @@ button {
 
           a {
             color: var(--color-accent) !important;
-            border-bottom: 1px solid transparent;
-            transition: color var(--transition-fast);
 
             /* Only PC */
             @media (hover: hover) and (pointer: fine) {
