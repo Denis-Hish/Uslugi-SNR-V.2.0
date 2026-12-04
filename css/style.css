@@ -1169,15 +1169,15 @@ button {
 
             /* Only PC */
             @media (hover: hover) and (pointer: fine) {
-              &:hover {
-                border-bottom: 1px solid var(--color-accent);
+              &:hover::after {
+                background-color: var(--color-accent);
               }
             }
 
             /* Touch device */
             @media (hover: none) and (pointer: coarse) {
-              &:active {
-                border-bottom: 1px solid var(--color-accent);
+              &:active::after {
+                background-color: var(--color-accent);
               }
             }
           }
