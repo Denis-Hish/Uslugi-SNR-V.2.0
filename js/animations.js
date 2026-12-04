@@ -111,9 +111,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Services cards
       gsap.set('.animation-card', { opacity: 0, y: 50 });
+
       ScrollTrigger.batch('.animation-card', {
         start: 'top 90%',
-        markers: true,
         onEnter: cards => {
           gsap.to(cards, {
             opacity: 1,
@@ -124,6 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
             overwrite: true,
           });
         },
+
         onLeaveBack: cards => {
           gsap.to(cards, {
             opacity: 0,
@@ -216,4 +217,56 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     })();
   });
+
+  /* Flip card */
+  let flippedCard = null;
+  document.querySelectorAll('.animation-card--flip .card').forEach(card => {
+    card.querySelectorAll('.card-swap-icon').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (flippedCard && flippedCard !== card) {
+          gsap.to(flippedCard, {
+            duration: 1,
+            rotationY: 0,
+            overwrite: true,
+          });
+        }
+
+        const flipped = flippedCard !== card;
+        flippedCard = flipped ? card : null;
+
+        gsap.to(card, {
+          duration: 1,
+          rotationY: flipped ? 180 : 0,
+          overwrite: true,
+        });
+      });
+    });
+  });
+
+  //* Оборачивание всегда в одну сторону //
+  /* Flip card */
+  // let activeFlip = null;
+
+  // document.querySelectorAll('.animation-card--flip .card').forEach(card => {
+  //   let rotation = 0;
+  //   const flip = () => {
+  //     rotation += 180;
+  //     gsap.to(card, {
+  //       duration: 1,
+  //       rotationY: rotation,
+  //       overwrite: true,
+  //     });
+  //   };
+
+  //   card.querySelectorAll('.card-swap-icon').forEach(btn => {
+  //     btn.addEventListener('click', () => {
+  //       if (activeFlip && activeFlip !== flip) {
+  //         activeFlip();
+  //       }
+
+  //       activeFlip = activeFlip === flip ? null : flip;
+  //       flip();
+  //     });
+  //   });
+  // });
 });

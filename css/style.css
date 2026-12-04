@@ -829,7 +829,6 @@ button {
         position: relative;
         padding: 2rem;
         display: flex;
-        flex: 1;
         flex-direction: column;
         align-items: flex-start;
         justify-content: space-between;
@@ -872,7 +871,7 @@ button {
 
           .link-text {
             position: relative;
-            margin-bottom: 0;
+            margin-bottom: 14px;
           }
 
           .link-icon {
@@ -882,7 +881,6 @@ button {
             vertical-align: middle;
             width: var(--icon-size);
             height: var(--icon-size);
-            transform: rotate(-45deg);
             transition: transform var(--transition-fast);
 
             svg {
@@ -894,46 +892,36 @@ button {
         }
       }
 
-      &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          180deg,
-          rgba(0, 0, 0, 0.6) 0%,
-          rgba(0, 0, 0, 0.75) 100%
-        );
-        opacity: 1;
-        transition: opacity var(--transition-fast);
-      }
-
       /* Only PC */
       @media (hover: hover) and (pointer: fine) {
         &:hover {
           transform: translateY(-2px);
           box-shadow: var(--shadow-md);
-          .card-link {
-            .link-icon {
-              transform: rotate(0deg);
-            }
-          }
+
           &::before {
             opacity: 0.9;
           }
         }
       }
+
       /* Touch device */
       @media (hover: none) and (pointer: coarse) {
         &:active {
           transform: translateY(2px);
           box-shadow: none;
-          .card-link {
-            .link-icon {
-              transform: rotate(0deg);
-            }
-          }
+
           &::before {
             opacity: 0.9;
+          }
+        }
+      }
+
+      &:hover {
+        .card-link {
+          .link-text {
+            .link-icon {
+              transform: translateX(2px);
+            }
           }
         }
       }
@@ -1026,13 +1014,26 @@ button {
         content: '';
         position: absolute;
         inset: 0;
-        clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+        clip-path: polygon(21.3% 0%, 100% 0%, 100% 100%, 0% 100%);
         background-color: var(--color-bg);
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url('../img/world-map.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        opacity: 0.1;
+        z-index: 0;
       }
 
       .logo {
         position: relative;
         max-width: 60%;
+        z-index: 1;
       }
     }
   }
@@ -1116,5 +1117,135 @@ button {
         }
       }
     }
+  }
+}
+
+/* FLIP CARD */
+.services .cards .animation-card--flip {
+  perspective: 1000px;
+  z-index: 1;
+
+  .card {
+    display: grid;
+    overflow: visible;
+    isolation: auto;
+    transform: none;
+    transform-style: preserve-3d;
+    transition: box-shadow var(--transition-fast);
+
+    .card-content {
+      --card-overlay: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.75));
+
+      padding: 2.5rem;
+      grid-area: 1 / 1;
+      border-radius: var(--rounded-md);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+      background-position: center;
+      background-size: cover;
+
+      &.card-content__front {
+        transform: rotateY(0deg);
+      }
+
+      &.card-content__back {
+        transform: rotateY(180deg);
+
+        .card-description {
+          display: flex;
+          flex-direction: column;
+
+          .card-contact {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+          }
+
+          a {
+            color: var(--color-accent) !important;
+            border-bottom: 1px solid transparent;
+            transition: color var(--transition-fast);
+
+            /* Only PC */
+            @media (hover: hover) and (pointer: fine) {
+              &:hover {
+                border-bottom: 1px solid var(--color-accent);
+              }
+            }
+
+            /* Touch device */
+            @media (hover: none) and (pointer: coarse) {
+              &:active {
+                border-bottom: 1px solid var(--color-accent);
+              }
+            }
+          }
+        }
+      }
+
+      /* Контент над карточкой по оси Z */
+      & > * {
+        transform: translateZ(30px);
+      }
+
+      .card-link {
+        .link-text {
+          margin-right: calc(40px + 28px + 4px);
+        }
+      }
+
+      .card-swap-icon {
+        --icon-size: 60px;
+        position: absolute;
+        bottom: 40px;
+        right: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--icon-size);
+        height: var(--icon-size);
+        border-radius: 50%;
+        cursor: pointer;
+
+        svg {
+          fill: var(--color-border);
+          transition: fill var(--transition-fast);
+        }
+
+        &.pulse {
+          animation: pulse-animation 2s infinite;
+        }
+
+        &.glass-icon {
+          background: rgba(255, 255, 255, 0.05);
+          backdrop-filter: blur(5px);
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.5),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+            inset 0 0 0px 0px rgba(255, 255, 255, 0);
+          overflow: hidden;
+        }
+      }
+    }
+
+    &:hover {
+      .card-swap-icon {
+        svg {
+          fill: var(--color-white);
+        }
+      }
+    }
+  }
+}
+
+@keyframes pulse-animation {
+  0% {
+    box-shadow: 0 0 0 0px rgba(255, 255, 255, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
   }
 }

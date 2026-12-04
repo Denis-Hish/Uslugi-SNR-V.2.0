@@ -147,6 +147,18 @@
     }
   }
 
+  /* Services cards */
+  .services {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+
+      .card-large,
+      .card-medium {
+        grid-column: auto;
+      }
+    }
+  }
+
   .contact {
     .contacts {
       flex-direction: column-reverse;
@@ -201,14 +213,4 @@
 
 /* Mobile */
 @media (max-width: 576px) {
-  .services {
-    .cards {
-      grid-template-columns: minmax(0, 1fr);
-
-      .card-large,
-      .card-medium {
-        grid-column: auto;
-      }
-    }
-  }
 }
